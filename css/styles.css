@@ -190,11 +190,44 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 .closer h2 { font-size: clamp(30px, 4vw, 40px); letter-spacing: -0.01em; }
 .closer p { margin: 12px 0 24px; font-size: 17px; color: var(--muted); }
 
+/* Logos and images (brand.html) */
+.page-head { padding: 56px 0; }
+.page-head h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.02em; }
+.asset-section { padding: 48px 0 56px; }
+.assets { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+.assets--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.asset { min-width: 0; }
+.asset-view { --pad: 32px; position: relative; display: block; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .15s ease; }
+.assets--4 .asset-view { aspect-ratio: 4 / 3; }
+.asset-view:hover { border-color: var(--coral); }
+.asset-view img { position: absolute; top: var(--pad); left: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad)); object-fit: scale-down; }
+.on-light { background: var(--white); }
+.on-dark { background: var(--ink); }
+.on-stone { background: var(--stone-soft); }
+.asset-pill { position: absolute; right: 10px; bottom: 10px; background: var(--white); color: var(--ink); border: 1px solid var(--line-2); border-radius: 8px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
+.asset-title { margin-top: 14px; font-size: 18px; }
+.asset-use { margin: 2px 0 0; font-size: 15px; color: var(--muted); }
+.downloads { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.downloads a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; background: var(--white); border: 1px solid var(--line-2); border-radius: 10px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.downloads a:hover { border-color: var(--coral); color: var(--coral-text); }
+
+.viewer { width: min(1100px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); padding: 20px; border: 0; border-radius: 20px; background: var(--bg); color: var(--ink); }
+.viewer::backdrop { background: rgb(28 25 23 / .7); }
+.viewer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.viewer-head h2 { font-size: 22px; }
+.viewer-close { min-height: 44px; padding: 0 16px; background: none; border: 1.5px solid var(--ink); border-radius: 10px; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.viewer-close:hover { background: var(--white); }
+.viewer-stage { display: flex; align-items: center; justify-content: center; height: min(60vh, 620px); margin: 16px 0 4px; padding: clamp(16px, 4vw, 48px); border: 1px solid var(--line); border-radius: 12px; }
+.viewer-stage img { width: 100%; height: 100%; object-fit: contain; }
+.viewer-stage img[src$=".png"] { object-fit: scale-down; }
+html:has(.viewer[open]) { overflow: hidden; }
+
 /* Footer */
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 
 @media (max-width: 960px) {
+  .assets--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-mark { display: none; }
   .band-layout { grid-template-columns: minmax(0, 1fr); }
   .project { grid-template-columns: minmax(0, 1fr) auto; }
@@ -219,6 +252,8 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 }
 
 @media (max-width: 520px) {
+  .assets, .assets--4 { grid-template-columns: minmax(0, 1fr); }
+  .asset-view { --pad: 24px; }
   .videos { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -237,9 +272,10 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
   .person-body .links { margin-top: 0; }
   .more-repos > span { flex-basis: 100%; }
   .copy { min-height: 44px; }
+  .downloads a { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .video-player img { transition: none; }
+  .card, .video-player img, .asset-view { transition: none; }
 }

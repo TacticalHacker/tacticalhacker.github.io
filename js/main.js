@@ -86,6 +86,35 @@
     });
   });
 
+  // Logos and images: open a preview on the background it was made for.
+  // Without JS (or with a modifier key) the link opens the file itself.
+  var viewer = document.querySelector('.viewer');
+  if (viewer && viewer.showModal) {
+    var stage = viewer.querySelector('.viewer-stage');
+    document.querySelectorAll('.asset-view').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var title = link.getAttribute('data-title');
+        var tile = ['on-light', 'on-dark', 'on-stone'].filter(function (c) { return link.classList.contains(c); })[0];
+        viewer.querySelector('h2').textContent = title;
+        stage.className = 'viewer-stage ' + tile;
+        var img = document.createElement('img');
+        img.src = link.href;
+        img.alt = title;
+        stage.replaceChildren(img);
+        viewer.querySelector('.viewer-downloads').replaceChildren(link.parentNode.querySelector('.downloads').cloneNode(true));
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('.viewer-close').addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('click', function (e) {
+      if (e.target !== viewer) return;
+      var r = viewer.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
+    });
+  }
+
   // Footer year
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();

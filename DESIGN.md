@@ -24,9 +24,19 @@ Everything is in one `.wrap` (max 1200px, 32px side padding, 20px on phones).
 | 2 | Apps | `#apps` | Eyebrow `01 / apps`. A wide **SquadFit feature card** (tag "by both of us", description, Open / Source links, screenshot slot). Then a 3-column grid of app cards: LatentFader, roshansidequest.com, Alumni-Connect (Roshan, coral meta); Notes-By-Nerds, Automated-Traffic-Control (Nikhil, mint meta); and a dashed "More on GitHub" card. |
 | 3 | Templates | `#templates` | Eyebrow `02 / templates`, H2 "The setups behind our apps", "All repos on GitHub →" link. Split layout: on the left a dark **terminal** showing `npx degit TacticalHacker/Template_JS my-app`, `npm install`, `npx sst dev` with a Copy button. On the right, template rows: Template_JS (coral tag "Node · AWS"), Template_Java (mint "Java · Spring"), Template_Frontend (stone "TypeScript"), and a dashed `packages/` placeholder. |
 | 4 | YouTube | `#youtube` | A **dark band** with rounded corners (charcoal background, alabaster text). Eyebrow `03 / youtube`, H2 "On YouTube since 2017", a large coral "Visit the channel" button. Two click-to-play videos: the latest stream (EA FC 26, Futties) and the most-watched video (AC Syndicate benchmark). |
-| 5 | Footer | none | © year, links to Roshan and Nikhil, GitHub / YouTube / Back to top, and mono `>_ made in India`. |
+| 5 | Footer | none | © year, links to Roshan and Nikhil, GitHub / YouTube / Logos and images (→ `brand.html`) / Back to top, and mono `>_ made in India`. |
 
 Section rhythm: `.section` has 72px vertical padding and a 1px `--line` top border. The YouTube band breaks that rhythm on purpose: it is a dark card with 72px margin instead of a border.
+
+## Logos and images page (`brand.html`)
+
+A separate page, linked from the footer as "Logos and images", so the homepage stays focused on its four goals. It lists every file in `svg/`, `png/`, `social/` and `favicon/`, with a preview and a download link per format. Those folders stay at the repo root.
+
+- Each preview sits on the background it was made for: `.on-light` (white), `.on-dark` (charcoal) or `.on-stone` (files with their own background).
+- Clicking a preview opens a `<dialog>` viewer on the same background. Without JS, the link opens the file itself.
+- The list is written by hand. When you add an image, add an `.asset` item to `brand.html`.
+- The header and footer are copied from `index.html`. Change both files together.
+- Both pages use `favicon/` for the tab and home screen icons, and `social/og-image-1200x630.png` for link previews. `og:image` needs a full URL, so update it if the domain changes.
 
 ## Brand tokens (`:root` in `css/styles.css`)
 
