@@ -9,6 +9,7 @@
   <meta property="og:title" content="Tactical Hacker · Roshan and Nikhil">
   <meta property="og:description" content="Two engineers building in public: apps, templates and YouTube.">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,12 +41,17 @@
     <main>
       <!-- About us -->
       <section id="about" class="hero">
-        <p class="eyebrow">&gt;_ whoami</p>
-        <h1>We're Roshan and Nikhil.</h1>
-        <p class="lead">Two engineers building in public. We make apps on the side, turn the setups behind them into templates, and have been on YouTube since 2017.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#apps">See what we built</a>
-          <a class="btn btn-outline" href="https://www.youtube.com/c/TACTICALHACKER">Watch on YouTube</a>
+        <div class="hero-head">
+          <div class="hero-text">
+            <p class="eyebrow">&gt;_ whoami</p>
+            <h1>We're Roshan and Nikhil.</h1>
+            <p class="lead">Two engineers building in public. We make apps on the side, turn the setups behind them into templates, and have been on YouTube since 2017.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#apps">See what we built</a>
+              <a class="btn btn-outline" href="#templates">See our templates</a>
+            </div>
+          </div>
+          <img class="hero-mark" src="assets/logo.svg" alt="" width="320" height="205">
         </div>
 
         <div class="people">
@@ -101,43 +107,58 @@
               <a href="https://github.com/TacticalHacker/SquadFit">Source →</a>
             </div>
           </div>
-          <!-- Drop a screenshot at assets/squadfit.png; until then a placeholder shows. -->
-          <figure class="feature-shot" data-fallback="SquadFit screenshot">
-            <img src="assets/squadfit.png" alt="SquadFit screenshot" loading="lazy">
+          <!-- Drop a screenshot at assets/squadfit.png; until then this figure stays hidden. -->
+          <figure class="feature-shot">
+            <img src="assets/squadfit.png" alt="SquadFit screenshot">
           </figure>
         </article>
 
-        <div class="grid grid-3">
-          <a class="card" href="https://github.com/roshan-raj/LatentFader">
-            <span class="card-meta coral">by Roshan · TypeScript</span>
-            <span class="card-title">LatentFader</span>
-            <span class="card-text">Steer an LLM's personality with faders, live on a 2D map. No prompts, no fine-tuning.</span>
-          </a>
-          <a class="card" href="https://roshansidequest.com">
-            <span class="card-meta coral">by Roshan · AWS S3</span>
-            <span class="card-title">roshansidequest.com</span>
-            <span class="card-text">A personal site with a "How it all connects" graph of skills and projects.</span>
-          </a>
-          <a class="card" href="https://github.com/roshan-raj/Alumni-Connect">
-            <span class="card-meta coral">by Roshan · MEAN stack</span>
-            <span class="card-title">Alumni-Connect</span>
-            <span class="card-text">Lets old and new students of a university talk to each other.</span>
-          </a>
-          <a class="card" href="https://github.com/nikhil-amin/Notes-By-Nerds">
-            <span class="card-meta mint">by Nikhil · MEAN stack</span>
-            <span class="card-title">Notes-By-Nerds</span>
-            <span class="card-text">Sell, lend or donate old class notes and textbooks.</span>
-          </a>
-          <a class="card" href="https://github.com/nikhil-amin/Automated-Traffic-Control">
-            <span class="card-meta mint">by Nikhil · Python</span>
-            <span class="card-title">Automated-Traffic-Control</span>
-            <span class="card-text">Traffic signals timed with image processing and machine learning.</span>
-          </a>
-          <div class="card card-dashed">
-            <span class="card-title">More on GitHub</span>
-            <a href="https://github.com/roshan-raj?tab=repositories">Roshan's repos →</a>
-            <a class="mint" href="https://github.com/nikhil-amin?tab=repositories">Nikhil's repos →</a>
-          </div>
+        <article class="card card-link card-wide">
+          <p class="card-meta coral">by Roshan · TypeScript · 2026</p>
+          <h3 class="card-title"><a href="https://github.com/roshan-raj/LatentFader">LatentFader</a></h3>
+          <p class="card-text">Steer an LLM's personality with faders, live on a 2D map. No prompts, no fine-tuning.</p>
+          <span class="dest">Source →</span>
+        </article>
+
+        <ul class="projects">
+          <li class="project card-link">
+            <div class="project-main">
+              <h3 class="card-title"><a href="https://roshansidequest.com">roshansidequest.com</a></h3>
+              <p class="card-text">A personal site with a "How it all connects" graph of skills and projects.</p>
+            </div>
+            <p class="card-meta coral">by Roshan · AWS S3</p>
+            <span class="dest">Visit →</span>
+          </li>
+          <li class="project card-link">
+            <div class="project-main">
+              <h3 class="card-title"><a href="https://github.com/roshan-raj/Alumni-Connect">Alumni-Connect</a></h3>
+              <p class="card-text">Lets old and new students of a university talk to each other.</p>
+            </div>
+            <p class="card-meta coral">by Roshan · MEAN stack · 2018</p>
+            <span class="dest">Source →</span>
+          </li>
+          <li class="project card-link">
+            <div class="project-main">
+              <h3 class="card-title"><a href="https://github.com/nikhil-amin/Notes-By-Nerds">Notes-By-Nerds</a></h3>
+              <p class="card-text">Sell, lend or donate old class notes and textbooks.</p>
+            </div>
+            <p class="card-meta mint">by Nikhil · MEAN stack · 2018</p>
+            <span class="dest">Source →</span>
+          </li>
+          <li class="project card-link">
+            <div class="project-main">
+              <h3 class="card-title"><a href="https://github.com/nikhil-amin/Automated-Traffic-Control">Automated-Traffic-Control</a></h3>
+              <p class="card-text">Traffic signals timed with image processing and machine learning.</p>
+            </div>
+            <p class="card-meta mint">by Nikhil · Python · 2019</p>
+            <span class="dest">Source →</span>
+          </li>
+        </ul>
+
+        <div class="links more-repos">
+          <span>More on GitHub:</span>
+          <a href="https://github.com/roshan-raj?tab=repositories">Roshan's repos →</a>
+          <a class="mint" href="https://github.com/nikhil-amin?tab=repositories">Nikhil's repos →</a>
         </div>
       </section>
 
@@ -147,7 +168,7 @@
           <div>
             <p class="eyebrow">02 / templates</p>
             <h2>The setups behind our apps</h2>
-            <p class="section-lead">Production-ready starters for Node/AWS and Java/Spring. Clone one and ship on day one.</p>
+            <p class="section-lead">Production-ready starters for Node/AWS and Java/Spring. Clone one and start from a working setup.</p>
           </div>
           <a class="more" href="https://github.com/TacticalHacker">All repos on GitHub →</a>
         </div>
@@ -158,66 +179,82 @@
             <pre><code><span class="p">&gt;_</span> npx degit TacticalHacker/Template_JS my-app
 <span class="dim">cloned Template_JS into ./my-app</span>
 <span class="p">&gt;_</span> cd my-app &amp;&amp; npm install
+<span class="dim"># sst dev needs AWS credentials</span>
 <span class="p">&gt;_</span> npx sst dev
 <span class="ok">✓ frontend and API running</span></code></pre>
             <button class="copy" type="button" data-copy="npx degit TacticalHacker/Template_JS my-app">Copy command</button>
+            <p class="sr-only" role="status" data-copy-status></p>
           </div>
 
           <div class="template-list">
-            <a class="row card" href="https://github.com/TacticalHacker/Template_JS">
-              <span><span class="row-title">Template_JS</span><span class="row-text">SST frontend and serverless backend in one repo</span></span>
+            <article class="row card card-link">
+              <div>
+                <h3 class="row-title"><a href="https://github.com/TacticalHacker/Template_JS">Template_JS</a></h3>
+                <p class="row-text">SST frontend and serverless backend in one repo</p>
+                <span class="dest">Source →</span>
+              </div>
               <span class="tag tag-coral">Node · AWS</span>
-            </a>
-            <a class="row card" href="https://github.com/TacticalHacker/Template_Java">
-              <span><span class="row-title">Template_Java</span><span class="row-text">A Spring Boot backend, set up how we start every service</span></span>
+            </article>
+            <article class="row card card-link">
+              <div>
+                <h3 class="row-title"><a href="https://github.com/TacticalHacker/Template_Java">Template_Java</a></h3>
+                <p class="row-text">A Spring Boot backend, set up how we start every service</p>
+                <span class="dest">Source →</span>
+              </div>
               <span class="tag tag-mint">Java · Spring</span>
-            </a>
-            <a class="row card" href="https://github.com/TacticalHacker/Template_Frontend">
-              <span><span class="row-title">Template_Frontend</span><span class="row-text">A frontend sandbox with our UI defaults</span></span>
+            </article>
+            <article class="row card card-link">
+              <div>
+                <h3 class="row-title"><a href="https://github.com/TacticalHacker/Template_Frontend">Template_Frontend</a></h3>
+                <p class="row-text">A frontend sandbox with our UI defaults</p>
+                <span class="dest">Source →</span>
+              </div>
               <span class="tag tag-stone">TypeScript</span>
-            </a>
-            <!-- TODO: replace with real package names when they ship -->
-            <div class="packages"><span class="mono mint-text">packages/</span> Shared npm and Maven packages are on the way.</div>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- YouTube -->
       <section id="youtube" class="band">
-        <div class="section-head">
+        <div class="band-layout">
           <div>
             <p class="eyebrow eyebrow-light">03 / youtube</p>
             <h2>On YouTube since 2017</h2>
-            <p class="section-lead light">Template walkthroughs, plus EA FC Ultimate Team streams.</p>
+            <p class="section-lead light">Our side hobby: EA FC Ultimate Team streams and PC game benchmarks.</p>
+            <a class="btn btn-ghost" href="https://www.youtube.com/c/TACTICALHACKER">Visit the channel</a>
           </div>
-          <a class="btn btn-primary btn-lg" href="https://www.youtube.com/c/TACTICALHACKER">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
-            Visit the channel
-          </a>
-        </div>
 
-        <div class="grid grid-2">
-          <figure class="video">
-            <button class="video-player" type="button" data-video="HyEkvLOkx-g" aria-label="Play: EA FC 26 Ultimate Team, Futties, 17 Aug 2026">
-              <img src="https://i.ytimg.com/vi/HyEkvLOkx-g/hqdefault.jpg" alt="" loading="lazy">
-              <span class="play" aria-hidden="true"></span>
-              <span class="duration">17:41</span>
-            </button>
-            <figcaption>EA FC 26 Ultimate Team | Futties | 17 Aug 2026
-              <span>Latest stream</span>
-            </figcaption>
-          </figure>
-          <figure class="video">
-            <button class="video-player" type="button" data-video="UJwyNqWXfWk" aria-label="Play: Assassin's Creed Syndicate benchmark on GTX 1660Ti">
-              <img src="https://i.ytimg.com/vi/UJwyNqWXfWk/hqdefault.jpg" alt="" loading="lazy">
-              <span class="play" aria-hidden="true"></span>
-              <span class="duration">8:18</span>
-            </button>
-            <figcaption>Assassin's Creed Syndicate - Benchmark | GTX 1660Ti - i7 9750H | Acer Nitro 7
-              <span>Most watched video</span>
-            </figcaption>
-          </figure>
+          <div class="videos">
+            <figure class="video">
+              <button class="video-player" type="button" data-video="HyEkvLOkx-g" aria-label="Play: EA FC 26 Ultimate Team, Futties, 17 Aug 2026">
+                <img src="https://i.ytimg.com/vi/HyEkvLOkx-g/hqdefault.jpg" alt="" loading="lazy">
+                <span class="play" aria-hidden="true"></span>
+                <span class="duration">17:41</span>
+              </button>
+              <figcaption><h3>EA FC 26 Ultimate Team | Futties | 17 Aug 2026</h3>
+                <span>Ultimate Team stream</span>
+              </figcaption>
+            </figure>
+            <figure class="video">
+              <button class="video-player" type="button" data-video="UJwyNqWXfWk" aria-label="Play: Assassin's Creed Syndicate benchmark on GTX 1660Ti">
+                <img src="https://i.ytimg.com/vi/UJwyNqWXfWk/hqdefault.jpg" alt="" loading="lazy">
+                <span class="play" aria-hidden="true"></span>
+                <span class="duration">8:18</span>
+              </button>
+              <figcaption><h3>Assassin's Creed Syndicate - Benchmark | GTX 1660Ti - i7 9750H | Acer Nitro 7</h3>
+                <span>Most watched video</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
+      </section>
+
+      <!-- Closing ask -->
+      <section class="closer" aria-labelledby="closer-title">
+        <h2 id="closer-title">Train with your friends.</h2>
+        <p>Bring your group to the app we built together.</p>
+        <a class="btn btn-primary btn-lg" href="https://squadfit.roshansidequest.com">Try SquadFit</a>
       </section>
     </main>
 

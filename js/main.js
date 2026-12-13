@@ -47,26 +47,42 @@
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
       btn.replaceWith(iframe);
+      iframe.focus();
     });
   });
 
-  // SquadFit screenshot: show a placeholder until assets/squadfit.png exists
+  // SquadFit screenshot: the figure stays hidden until assets/squadfit.png loads
   document.querySelectorAll('.feature-shot img').forEach(function (img) {
-    var shot = img.parentNode;
-    img.addEventListener('error', function () { img.remove(); shot.classList.add('is-empty'); });
-    if (img.complete && img.naturalWidth === 0) { img.remove(); shot.classList.add('is-empty'); }
+    function reveal() { img.parentNode.classList.add('has-image'); }
+    if (img.complete && img.naturalWidth > 0) reveal();
+    else img.addEventListener('load', reveal);
   });
 
   // Copy button on the terminal
   document.querySelectorAll('.copy[data-copy]').forEach(function (btn) {
+    var label = btn.textContent;
+    var status = btn.parentNode.querySelector('[data-copy-status]');
+    var timer;
+
+    function show(message, spoken) {
+      clearTimeout(timer);
+      btn.textContent = message;
+      if (status) status.textContent = spoken;
+      timer = setTimeout(function () {
+        btn.textContent = label;
+        if (status) status.textContent = '';
+      }, 3000);
+    }
+
+    function failed() {
+      show('Select and copy it', 'Copy failed. Select the command in the terminal and copy it.');
+    }
+
     btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(function () {
-        var label = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        setTimeout(function () { btn.textContent = label; }, 1600);
-      });
+      if (!navigator.clipboard) { failed(); return; }
+      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
+        show('Copied ✓', 'Command copied');
+      }, failed);
     });
   });
 
