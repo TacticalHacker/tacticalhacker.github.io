@@ -123,6 +123,7 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 .feature-shot { flex: 1 1 min(420px, 100%); margin: 0; aspect-ratio: 16 / 9; background: var(--stone-soft); border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .feature-shot img { width: 100%; height: 100%; object-fit: cover; }
 .feature-shot:not(.has-image) { display: none; }
+.feature-next { margin-top: 20px; }
 
 /* Project cards and list */
 .card { color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s ease, transform .15s ease; }

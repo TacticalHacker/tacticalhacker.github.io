@@ -21,7 +21,7 @@ Everything is in one `.wrap` (max 1200px, 32px side padding, 20px on phones).
 |---|---------|----|--------------|
 | 0 | Header | none | Logo and wordmark "TACTICAL HACKER". Nav: About us, Apps, Templates, YouTube, plus a dark **GitHub** button. On phones the nav collapses behind a hamburger. |
 | 1 | About us (hero) | `#about` | Eyebrow `>_ whoami`, H1 "We're Roshan and Nikhil.", a lead paragraph, two CTAs (coral "See what we built" → `#apps`, outline "Watch on YouTube"). Below that, two **person cards**: Roshan (coral accent) and Nikhil (mint accent). Each card has a photo, a mono `@handle`, name, a one-line bio, stack chips and links. |
-| 2 | Apps | `#apps` | Eyebrow `01 / apps`. A wide **SquadFit feature card** (tag "by both of us", description, Open / Source links, screenshot slot). Then two wide cards side by side, LatentFader (Roshan) and FoodExploria (Nikhil), each with Visit and Source links. Then a list: roshansidequest.com, Alumni-Connect, Image Reconstruction, NodeJS-BlockChain (Roshan, coral meta); Notes-By-Nerds, Automated-Traffic-Control (Nikhil, mint meta). "More on GitHub" links sit below. |
+| 2 | Apps | `#apps` | Eyebrow `01 / apps`. A wide **SquadFit feature card** (tag "by both of us", description, Open / Source links, screenshot slot). Then two wide cards side by side, LatentFader (Roshan) and FoodExploria (Nikhil), each with Visit and Source links. Then a Null Hop feature card (screenshot, APK download from the GitHub release, install notes, source). The download link names the version, so update it with each release. Then a list: roshansidequest.com, Alumni-Connect, Image Reconstruction, NodeJS-BlockChain (Roshan, coral meta); Notes-By-Nerds, Automated-Traffic-Control (Nikhil, mint meta). "More on GitHub" links sit below. |
 | 3 | Templates | `#templates` | Eyebrow `02 / templates`, H2 "The setups behind our apps", "All repos on GitHub →" link. Split layout: on the left a dark **terminal** showing `npx degit nikhil-amin/Template_JS my-app`, `npm install` with a Copy button. On the right, template rows: Template_JS (coral tag "Node · AWS") and Template_Java (mint "Java · Spring"). |
 | 4 | YouTube | `#youtube` | A **dark band** with rounded corners (charcoal background, alabaster text). Eyebrow `03 / youtube`, H2 "On YouTube since 2017", a large coral "Visit the channel" button. Two click-to-play videos: the latest stream (EA FC 26, Futties) and the most-watched video (AC Syndicate benchmark). |
 | 5 | Footer | none | © year, links to Roshan and Nikhil, GitHub / YouTube / Logos and images (→ `brand.html`) / Back to top, and mono `>_ made in India`. |
@@ -80,6 +80,10 @@ Off-token hard-coded colours: `#000` (dark button hover), `#44403C` (stone tag t
 
 - `--radius: 16px` for cards. Person and feature cards use 20px, template rows 14px, buttons 10–14px, chips and tags 8px, the YouTube band 24px (18px on phones).
 - Borders are 1px `--line`, or 1.5px for outline and dashed elements. No shadows anywhere.
+
+## Links
+
+Every external link (any `http(s)` URL) must open in a new tab: add `target="_blank" rel="noopener"`. Links within the site (`#anchors`, `brand.html`, local files) stay in the same tab.
 
 ## Fonts
 
