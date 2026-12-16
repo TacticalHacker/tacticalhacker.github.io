@@ -9,7 +9,7 @@
   <meta property="og:title" content="Tactical Hacker · Roshan and Nikhil">
   <meta property="og:description" content="Two engineers building in public: apps, templates and YouTube.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://tacticalhacker.github.io/tactical-hacker/social/og-image-1200x630.png">
+  <meta property="og:image" content="https://tacticalhacker.github.io/social/og-image-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Tactical Hacker logo. Production-ready templates for Node/AWS and Java/Spring.">
@@ -81,9 +81,9 @@
             <div class="person-body">
               <span class="handle">@nikhil-amin</span>
               <h2>Nikhil Amin</h2>
-              <p>Software engineer. Builds Java and Spring Boot backends, and has shipped web apps from MEAN to PHP to Python.</p>
+              <p>Senior Java full stack developer. Builds with Spring Boot, React and Kafka on AWS, and draws on the side.</p>
               <ul class="chips" aria-label="Stack">
-                <li>Java</li><li>Spring Boot</li><li>MEAN</li>
+                <li>Java</li><li>Spring Boot</li><li>React</li>
               </ul>
               <div class="links">
                 <a href="https://github.com/nikhil-amin">GitHub →</a>
@@ -119,12 +119,26 @@
           </figure>
         </article>
 
-        <article class="card card-link card-wide">
-          <p class="card-meta coral">by Roshan · TypeScript · 2026</p>
-          <h3 class="card-title"><a href="https://github.com/roshan-raj/LatentFader">LatentFader</a></h3>
-          <p class="card-text">Steer an LLM's personality with faders, live on a 2D map. No prompts, no fine-tuning.</p>
-          <span class="dest">Source →</span>
-        </article>
+        <div class="duo">
+          <article class="card card-link card-wide">
+            <p class="card-meta coral">by Roshan · TypeScript · 2026</p>
+            <h3 class="card-title"><a href="https://latentfader.roshansidequest.com">LatentFader</a></h3>
+            <p class="card-text">Steer an LLM's personality with faders, live on a 2D map. No prompts, no fine-tuning.</p>
+            <div class="links">
+              <span class="dest">Visit →</span>
+              <a href="https://github.com/roshan-raj/LatentFader" aria-label="LatentFader source">Source →</a>
+            </div>
+          </article>
+          <article class="card card-link card-wide">
+            <p class="card-meta mint">by Nikhil · Spring Boot + React · rebuilt 2026</p>
+            <h3 class="card-title"><a href="https://foodexploria.nikhilamin.com">FoodExploria</a></h3>
+            <p class="card-text">Order food from local restaurants; managers run their menus and orders. A 2017 PHP college project, rebuilt.</p>
+            <div class="links">
+              <span class="dest">Visit →</span>
+              <a class="mint" href="https://github.com/nikhil-amin/FoodExploria" aria-label="FoodExploria source">Source →</a>
+            </div>
+          </article>
+        </div>
 
         <ul class="projects">
           <li class="project card-link">
@@ -138,9 +152,25 @@
           <li class="project card-link">
             <div class="project-main">
               <h3 class="card-title"><a href="https://github.com/roshan-raj/Alumni-Connect">Alumni-Connect</a></h3>
-              <p class="card-text">Lets old and new students of a university talk to each other.</p>
+              <p class="card-text">Students and alumni of a college share posts and keep in touch.</p>
             </div>
-            <p class="card-meta coral">by Roshan · MEAN stack · 2018</p>
+            <p class="card-meta coral">by Roshan · MEAN · rebuilt 2026</p>
+            <span class="dest">Source →</span>
+          </li>
+          <li class="project card-link">
+            <div class="project-main">
+              <h3 class="card-title"><a href="https://github.com/roshan-raj/Image-Reconstruction-DCGAN">Image Reconstruction</a></h3>
+              <p class="card-text">A GAN fills in the missing parts of a picture. Started as a 2019 final-year project.</p>
+            </div>
+            <p class="card-meta coral">by Roshan · Python · rebuilt 2026</p>
+            <span class="dest">Source →</span>
+          </li>
+          <li class="project card-link">
+            <div class="project-main">
+              <h3 class="card-title"><a href="https://github.com/roshan-raj/NodeJS-BlockChain">NodeJS-BlockChain</a></h3>
+              <p class="card-text">A small, readable blockchain that shows block linking and proof of work.</p>
+            </div>
+            <p class="card-meta coral">by Roshan · TypeScript · rebuilt 2026</p>
             <span class="dest">Source →</span>
           </li>
           <li class="project card-link">
@@ -182,40 +212,30 @@
         <div class="split">
           <div class="terminal" aria-label="Example: start a project from Template_JS">
             <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <pre><code><span class="p">&gt;_</span> npx degit TacticalHacker/Template_JS my-app
+            <pre><code><span class="p">&gt;_</span> npx degit nikhil-amin/Template_JS my-app
 <span class="dim">cloned Template_JS into ./my-app</span>
 <span class="p">&gt;_</span> cd my-app &amp;&amp; npm install
-<span class="dim"># sst dev needs AWS credentials</span>
-<span class="p">&gt;_</span> npx sst dev
-<span class="ok">✓ frontend and API running</span></code></pre>
-            <button class="copy" type="button" data-copy="npx degit TacticalHacker/Template_JS my-app">Copy command</button>
+<span class="ok">✓ ready to build on</span></code></pre>
+            <button class="copy" type="button" data-copy="npx degit nikhil-amin/Template_JS my-app">Copy command</button>
             <p class="sr-only" role="status" data-copy-status></p>
           </div>
 
           <div class="template-list">
             <article class="row card card-link">
               <div>
-                <h3 class="row-title"><a href="https://github.com/TacticalHacker/Template_JS">Template_JS</a></h3>
-                <p class="row-text">SST frontend and serverless backend in one repo</p>
+                <h3 class="row-title"><a href="https://github.com/nikhil-amin/Template_JS">Template_JS</a></h3>
+                <p class="row-text">A starting point for an SST frontend and backend</p>
                 <span class="dest">Source →</span>
               </div>
               <span class="tag tag-coral">Node · AWS</span>
             </article>
             <article class="row card card-link">
               <div>
-                <h3 class="row-title"><a href="https://github.com/TacticalHacker/Template_Java">Template_Java</a></h3>
-                <p class="row-text">A Spring Boot backend, set up how we start every service</p>
+                <h3 class="row-title"><a href="https://github.com/nikhil-amin/Template_Java">Template_Java</a></h3>
+                <p class="row-text">A starting point for a Spring Boot backend</p>
                 <span class="dest">Source →</span>
               </div>
               <span class="tag tag-mint">Java · Spring</span>
-            </article>
-            <article class="row card card-link">
-              <div>
-                <h3 class="row-title"><a href="https://github.com/TacticalHacker/Template_Frontend">Template_Frontend</a></h3>
-                <p class="row-text">A frontend sandbox with our UI defaults</p>
-                <span class="dest">Source →</span>
-              </div>
-              <span class="tag tag-stone">TypeScript</span>
             </article>
           </div>
         </div>

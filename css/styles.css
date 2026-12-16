@@ -132,7 +132,9 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 .card-link h3 a:focus-visible { outline: none; }
 .card-link h3 a:focus-visible::after { outline: 3px solid var(--coral-text); outline-offset: 3px; border-radius: var(--radius); }
 .card.card-link:hover { border-color: var(--coral); transform: translateY(-2px); }
-.card-wide { margin-top: 20px; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; margin-top: 20px; }
+.card-wide .links { margin-top: auto; align-items: center; }
+.card-wide .links a { position: relative; z-index: 1; }
 .card-meta { margin: 0; font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
 .card-meta.coral { color: var(--coral-text); }
 .card-meta.mint, a.mint { color: var(--mint-text); }
@@ -141,7 +143,7 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 .card-text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 65ch; }
 .dest { font-size: 14px; font-weight: 600; color: var(--coral-text); white-space: nowrap; }
 .projects { list-style: none; margin: 20px 0 0; padding: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
-.project { display: grid; grid-template-columns: minmax(0, 1fr) 240px 70px; gap: 8px 24px; align-items: center; padding: 18px 24px; }
+.project { display: grid; grid-template-columns: minmax(0, 1fr) 290px 70px; gap: 8px 24px; align-items: center; padding: 18px 24px; }
 .project + .project { border-top: 1px solid var(--line); }
 .project .card-title { font-size: 18px; }
 .project .card-text { margin-top: 2px; }
