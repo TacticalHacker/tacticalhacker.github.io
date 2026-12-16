@@ -9,9 +9,10 @@ Tactical Hacker is two engineers building in public. The page answers "who are y
 1. **Roshan and Nikhil.** The people come first: the hero is about them, not about a product.
 2. **Apps** they built, with SquadFit as the shared flagship.
 3. **Templates**: the production-ready setups behind those apps (Node/AWS, Java/Spring).
-4. **YouTube**: on the channel since 2017.
+4. **Scribes**: where the writing lives (manga, stories, novels, posts), on its own site.
+5. **YouTube**: on the channel since 2017.
 
-The tone is **fun yet minimalistic**. The page has a warm off-white background, one dark ink colour and two accents. The fun comes from small developer jokes (the `>_` prompt, `whoami`, a terminal with a copy button, the server-tower logo with eyes), not from decoration. If a new element doesn't help one of the four goals above, leave it out.
+The tone is **fun yet minimalistic**. The page has a warm off-white background, one dark ink colour and two accents. The fun comes from small developer jokes (the `>_` prompt, `whoami`, a terminal with a copy button, the server-tower logo with eyes), not from decoration. If a new element doesn't help one of the five goals above, leave it out.
 
 ## Page order
 
@@ -19,18 +20,19 @@ Everything is in one `.wrap` (max 1200px, 32px side padding, 20px on phones).
 
 | # | Section | id | What's in it |
 |---|---------|----|--------------|
-| 0 | Header | none | Logo and wordmark "TACTICAL HACKER". Nav: About us, Apps, Templates, YouTube, plus a dark **GitHub** button. On phones the nav collapses behind a hamburger. |
+| 0 | Header | none | Logo and wordmark "TACTICAL HACKER". Nav: About us, Apps, Templates, Scribes, YouTube, plus a dark **GitHub** button. At 860px and below the nav collapses behind a hamburger. |
 | 1 | About us (hero) | `#about` | Eyebrow `>_ whoami`, H1 "We're Roshan and Nikhil.", a lead paragraph, two CTAs (coral "See what we built" → `#apps`, outline "Watch on YouTube"). Below that, two **person cards**: Roshan (coral accent) and Nikhil (mint accent). Each card has a photo, a mono `@handle`, name, a one-line bio, stack chips and links. |
 | 2 | Apps | `#apps` | Eyebrow `01 / apps`. A wide **SquadFit feature card** (tag "by both of us", description, Open / Source links, screenshot slot). Then two wide cards side by side, LatentFader (Roshan) and FoodExploria (Nikhil), each with Visit and Source links. Then a Null Hop feature card (screenshot, APK download from the GitHub release, install notes, source). The download link names the version, so update it with each release. Then a list: roshansidequest.com, Alumni-Connect, Image Reconstruction, NodeJS-BlockChain (Roshan, coral meta); Notes-By-Nerds, Automated-Traffic-Control (Nikhil, mint meta). "More on GitHub" links sit below. |
 | 3 | Templates | `#templates` | Eyebrow `02 / templates`, H2 "The setups behind our apps", "All repos on GitHub →" link. Split layout: on the left a dark **terminal** showing `npx degit nikhil-amin/Template_JS my-app`, `npm install` with a Copy button. On the right, template rows: Template_JS (coral tag "Node · AWS") and Template_Java (mint "Java · Spring"). |
-| 4 | YouTube | `#youtube` | A **dark band** with rounded corners (charcoal background, alabaster text). Eyebrow `03 / youtube`, H2 "On YouTube since 2017", a large coral "Visit the channel" button. Two click-to-play videos: the latest stream (EA FC 26, Futties) and the most-watched video (AC Syndicate benchmark). |
-| 5 | Footer | none | © year, links to Roshan and Nikhil, GitHub / YouTube / Logos and images (→ `brand.html`) / Back to top, and mono `>_ made in India`. |
+| 4 | Scribes | `#scribes` | Eyebrow `03 / scribes`, H2 "Where our writing lives". One feature card with no screenshot (stone tag for the formats, description, Read / Source links). It doesn't name individual works, so it doesn't go stale. |
+| 5 | YouTube | `#youtube` | A **dark band** with rounded corners (charcoal background, alabaster text). Eyebrow `04 / youtube`, H2 "On YouTube since 2017", a large coral "Visit the channel" button. Two click-to-play videos: the latest stream (EA FC 26, Futties) and the most-watched video (AC Syndicate benchmark). |
+| 6 | Footer | none | © year, links to Roshan and Nikhil, GitHub / YouTube / Logos and images (→ `brand.html`) / Back to top, and mono `>_ made in India`. |
 
 Section rhythm: `.section` has 72px vertical padding and a 1px `--line` top border. The YouTube band breaks that rhythm on purpose: it is a dark card with 72px margin instead of a border.
 
 ## Logos and images page (`brand.html`)
 
-A separate page, linked from the footer as "Logos and images", so the homepage stays focused on its four goals. It lists every file in `svg/`, `png/`, `social/` and `favicon/`, with a preview and a download link per format. Those folders stay at the repo root.
+A separate page, linked from the footer as "Logos and images", so the homepage stays focused on its five goals. It lists every file in `svg/`, `png/`, `social/` and `favicon/`, with a preview and a download link per format. Those folders stay at the repo root.
 
 - Each preview sits on the background it was made for: `.on-light` (white), `.on-dark` (charcoal) or `.on-stone` (files with their own background).
 - Clicking a preview opens a `<dialog>` viewer on the same background. Without JS, the link opens the file itself.
@@ -109,7 +111,7 @@ Sizes: H1 is `clamp(44px, 7vw, 72px)` at line-height 1.02 and −0.02em tracking
 
 `main.js` is a plain IIFE with no dependencies, loaded with `defer`. Every feature checks for its element first, so the page works without JS: anchors, links and layout don't need it.
 
-1. **Mobile menu.** `.nav-toggle` toggles `.is-open` on `#site-nav` and keeps `aria-expanded` in sync. Clicking any link inside the open menu closes it. The toggle only shows at ≤760px.
+1. **Mobile menu.** `.nav-toggle` toggles `.is-open` on `#site-nav` and keeps `aria-expanded` in sync. Clicking any link inside the open menu closes it. The toggle only shows at ≤860px.
 2. **Active nav link.** An `IntersectionObserver` with `rootMargin: -45% 0px -50% 0px` watches every section linked from the nav. When a section crosses the middle band of the viewport, its link gets `.is-active` (coral-text) and `aria-current="true"`. The observer is skipped when `IntersectionObserver` isn't available.
 3. **Click-to-load YouTube.** Each `.video-player[data-video]` is a `<button>` showing the `hqdefault.jpg` thumbnail. On click it is replaced by a `youtube-nocookie.com` iframe with `autoplay=1&rel=0`. The iframe title comes from the button's `aria-label`. No YouTube JS or cookies load until the click.
 4. **SquadFit screenshot fallback.** If `assets/squadfit.png` fails to load (or has already failed), the `<img>` is removed and the figure gets `.is-empty`. CSS then shows the `data-fallback` text ("SquadFit screenshot") on a stone background.

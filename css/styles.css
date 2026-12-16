@@ -237,15 +237,19 @@ html:has(.viewer[open]) { overflow: hidden; }
   .project-main { grid-column: 1 / -1; }
 }
 
+/* Menu button: the full nav stops fitting on one row below this */
+@media (max-width: 860px) {
+  .nav-toggle { display: block; min-width: 44px; min-height: 44px; }
+  .site-nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 4px; padding: 4px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
+  .site-nav.is-open { display: flex; }
+  .site-nav a:not(.btn) { display: flex; align-items: center; min-height: 44px; min-width: 120px; }
+}
+
 /* Phones */
 @media (max-width: 760px) {
   html { scroll-padding-top: 80px; }
   .wrap { padding: 0 20px; }
   .site-header { padding: 12px 0; }
-  .nav-toggle { display: block; min-width: 44px; min-height: 44px; }
-  .site-nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 4px; padding: 4px 0; max-height: calc(100vh - 80px); overflow-y: auto; }
-  .site-nav.is-open { display: flex; }
-  .site-nav a:not(.btn) { display: flex; align-items: center; min-height: 44px; min-width: 120px; }
   .hero { padding: 32px 0 64px; }
   .person { padding: 24px; }
   .person-photo { width: 96px; height: 96px; }
