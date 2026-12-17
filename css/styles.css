@@ -151,6 +151,8 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 .project .dest { justify-self: end; }
 .project:hover .card-title { color: var(--coral-text); }
 .project h3 a:focus-visible::after { outline-offset: -3px; }
+.project-links { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.project-links a { position: relative; z-index: 1; font-size: 14px; font-weight: 600; white-space: nowrap; }
 
 /* Activity strip: 5 monthly blocks, oldest to newest, filled by js/main.js from data/activity.json */
 .project-meta { display: flex; flex-direction: column; gap: 8px; }
@@ -317,6 +319,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   .classics-more > span { flex-basis: 100%; }
   .copy { min-height: 44px; }
   .downloads a { min-height: 44px; }
+  .project-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .project-links { gap: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
