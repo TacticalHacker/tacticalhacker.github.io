@@ -104,9 +104,12 @@
           </div>
         </div>
 
+        <!-- Activity strips: each data-repo element shows 5 monthly blocks from data/activity.json.
+             A repo missing from that file (private without a token, renamed, deleted) shows no strip. -->
         <article class="feature">
           <div class="feature-text">
             <span class="tag tag-dark">by both of us</span>
+            <div class="activity" data-repo="TacticalHacker/SquadFit" hidden></div>
             <h3>SquadFit</h3>
             <p>Fitness trackers are built for one person, but habits stick better with friends. Shared workouts, meal logs, streaks and a leaderboard for a friend group.</p>
             <div class="links">
@@ -123,6 +126,7 @@
         <div class="duo">
           <article class="card card-link card-wide">
             <p class="card-meta coral">by Roshan · TypeScript · 2026</p>
+            <div class="activity activity--coral" data-repo="roshan-raj/LatentFader" hidden></div>
             <h3 class="card-title"><a href="https://latentfader.roshansidequest.com" target="_blank" rel="noopener">LatentFader</a></h3>
             <p class="card-text">Steer an LLM's personality with faders, live on a 2D map. No prompts, no fine-tuning.</p>
             <div class="links">
@@ -132,6 +136,7 @@
           </article>
           <article class="card card-link card-wide">
             <p class="card-meta mint">by Nikhil · Spring Boot + React · rebuilt 2026</p>
+            <div class="activity activity--mint" data-repo="nikhil-amin/FoodExploria" hidden></div>
             <h3 class="card-title"><a href="https://foodexploria.nikhilamin.com" target="_blank" rel="noopener">FoodExploria</a></h3>
             <p class="card-text">Order food from local restaurants; managers run their menus and orders. A 2017 PHP college project, rebuilt.</p>
             <div class="links">
@@ -144,6 +149,7 @@
         <article class="feature feature-next">
           <div class="feature-text">
             <span class="tag tag-coral">by Roshan · pre-alpha</span>
+            <div class="activity activity--coral" data-repo="TacticalHacker/NullHop" hidden></div>
             <h3>Null Hop</h3>
             <p>A small 2D platformer for Android where a hacker hops through a glitchy code world. One course so far: run, jump, double jump and duck.</p>
             <div class="links">
@@ -163,50 +169,33 @@
               <h3 class="card-title"><a href="https://roshansidequest.com" target="_blank" rel="noopener">roshansidequest.com</a></h3>
               <p class="card-text">A personal site with a "How it all connects" graph of skills and projects.</p>
             </div>
-            <p class="card-meta coral">by Roshan · AWS S3</p>
-            <span class="dest">Visit →</span>
-          </li>
-          <li class="project card-link">
-            <div class="project-main">
-              <h3 class="card-title"><a href="https://github.com/roshan-raj/Alumni-Connect" target="_blank" rel="noopener">Alumni-Connect</a></h3>
-              <p class="card-text">Students and alumni of a college share posts and keep in touch.</p>
+            <div class="project-meta">
+              <p class="card-meta coral">by Roshan · AWS S3</p>
             </div>
-            <p class="card-meta coral">by Roshan · MEAN · rebuilt 2026</p>
-            <span class="dest">Source →</span>
+            <span class="dest">Visit →</span>
           </li>
           <li class="project card-link">
             <div class="project-main">
               <h3 class="card-title"><a href="https://github.com/roshan-raj/Image-Reconstruction-DCGAN" target="_blank" rel="noopener">Image Reconstruction</a></h3>
               <p class="card-text">A GAN fills in the missing parts of a picture. Started as a 2019 final-year project.</p>
             </div>
-            <p class="card-meta coral">by Roshan · Python · rebuilt 2026</p>
-            <span class="dest">Source →</span>
-          </li>
-          <li class="project card-link">
-            <div class="project-main">
-              <h3 class="card-title"><a href="https://github.com/roshan-raj/NodeJS-BlockChain" target="_blank" rel="noopener">NodeJS-BlockChain</a></h3>
-              <p class="card-text">A small, readable blockchain that shows block linking and proof of work.</p>
+            <div class="project-meta">
+              <p class="card-meta coral">by Roshan · Python · rebuilt 2026</p>
+              <div class="activity activity--coral" data-repo="roshan-raj/Image-Reconstruction-DCGAN" hidden></div>
             </div>
-            <p class="card-meta coral">by Roshan · TypeScript · rebuilt 2026</p>
-            <span class="dest">Source →</span>
-          </li>
-          <li class="project card-link">
-            <div class="project-main">
-              <h3 class="card-title"><a href="https://github.com/nikhil-amin/Notes-By-Nerds" target="_blank" rel="noopener">Notes-By-Nerds</a></h3>
-              <p class="card-text">Sell, lend or donate old class notes and textbooks.</p>
-            </div>
-            <p class="card-meta mint">by Nikhil · MEAN stack · 2018</p>
-            <span class="dest">Source →</span>
-          </li>
-          <li class="project card-link">
-            <div class="project-main">
-              <h3 class="card-title"><a href="https://github.com/nikhil-amin/Automated-Traffic-Control" target="_blank" rel="noopener">Automated-Traffic-Control</a></h3>
-              <p class="card-text">Traffic signals timed with image processing and machine learning.</p>
-            </div>
-            <p class="card-meta mint">by Nikhil · Python · 2019</p>
             <span class="dest">Source →</span>
           </li>
         </ul>
+
+        <div class="classics">
+          <p class="classics-head"><span class="classics-label">Rebuilt classics</span> College projects we brought up to date in 2026.</p>
+          <ul class="classics-list">
+            <li><a href="https://github.com/roshan-raj/Alumni-Connect" target="_blank" rel="noopener">Alumni-Connect</a> <span>MEAN · Roshan</span></li>
+            <li><a href="https://github.com/roshan-raj/NodeJS-BlockChain" target="_blank" rel="noopener">NodeJS-BlockChain</a> <span>TypeScript · Roshan</span></li>
+            <li><a class="mint" href="https://github.com/nikhil-amin/Notes-By-Nerds" target="_blank" rel="noopener">Notes-By-Nerds</a> <span>MEAN · Nikhil</span></li>
+            <li><a class="mint" href="https://github.com/nikhil-amin/Automated-Traffic-Control" target="_blank" rel="noopener">Automated-Traffic-Control</a> <span>Python · Nikhil</span></li>
+          </ul>
+        </div>
 
         <div class="links more-repos">
           <span>More on GitHub:</span>

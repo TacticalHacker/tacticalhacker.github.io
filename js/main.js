@@ -115,6 +115,49 @@
     });
   }
 
+  // Activity strips: 5 blocks, one per month (oldest first), shaded by commit count.
+  // data/activity.json is rebuilt once a day by .github/workflows/activity.yml.
+  // A repo missing from the file keeps its strip hidden.
+  var strips = document.querySelectorAll('.activity[data-repo]');
+  if (strips.length && window.fetch) {
+    fetch('data/activity.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.months || !data.repos) return;
+        var names = data.months.map(function (m) {
+          var parts = m.split('-');
+          var d = new Date(Date.UTC(+parts[0], +parts[1] - 1, 1));
+          return d.toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+        });
+        function level(n) { return n === 0 ? 0 : n < 3 ? 1 : n < 10 ? 2 : n < 25 ? 3 : 4; }
+        function plural(n) { return n + (n === 1 ? ' commit' : ' commits'); }
+        strips.forEach(function (strip) {
+          var counts = data.repos[strip.getAttribute('data-repo')];
+          if (!Array.isArray(counts) || counts.length !== names.length) return;
+          var blocks = document.createElement('span');
+          blocks.className = 'activity-blocks';
+          var total = 0;
+          var spoken = counts.map(function (n, i) {
+            total += n;
+            var b = document.createElement('span');
+            b.className = 'l' + level(n);
+            b.title = names[i] + ': ' + plural(n);
+            blocks.appendChild(b);
+            return names[i] + ' ' + n;
+          });
+          blocks.setAttribute('role', 'img');
+          blocks.setAttribute('aria-label', 'Commits per month: ' + spoken.join(', '));
+          var label = document.createElement('span');
+          label.className = 'activity-total';
+          label.setAttribute('aria-hidden', 'true');
+          label.textContent = plural(total) + ' since ' + names[0].split(' ')[0];
+          strip.replaceChildren(blocks, label);
+          strip.hidden = false;
+        });
+      })
+      .catch(function () {});
+  }
+
   // Footer year
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
