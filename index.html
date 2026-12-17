@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -188,19 +188,66 @@
         </ul>
 
         <div class="classics">
-          <p class="classics-head"><span class="classics-label">Rebuilt classics</span> College projects we brought up to date in 2026.</p>
-          <ul class="classics-list">
-            <li><a href="https://github.com/roshan-raj/Alumni-Connect" target="_blank" rel="noopener">Alumni-Connect</a> <span>MEAN · Roshan</span></li>
-            <li><a href="https://github.com/roshan-raj/NodeJS-BlockChain" target="_blank" rel="noopener">NodeJS-BlockChain</a> <span>TypeScript · Roshan</span></li>
-            <li><a class="mint" href="https://github.com/nikhil-amin/Notes-By-Nerds" target="_blank" rel="noopener">Notes-By-Nerds</a> <span>MEAN · Nikhil</span></li>
-            <li><a class="mint" href="https://github.com/nikhil-amin/Automated-Traffic-Control" target="_blank" rel="noopener">Automated-Traffic-Control</a> <span>Python · Nikhil</span></li>
+          <div class="classics-head">
+            <p class="eyebrow">&gt;_ git commit --amend</p>
+            <h3>Rebuilt classics</h3>
+            <p class="section-lead">College projects from 2018 and 2019, rebuilt on current stacks in 2026. Same ideas, code you can run today.</p>
+          </div>
+          <ul class="classics-grid">
+            <li class="classic card-link">
+              <div class="classic-top">
+                <p class="card-meta coral">by Roshan · MEAN</p>
+                <span class="tag tag-stone">2018 → 2026</span>
+              </div>
+              <h4 class="card-title"><a href="https://github.com/roshan-raj/Alumni-Connect" target="_blank" rel="noopener">Alumni-Connect</a></h4>
+              <p class="card-text">Moved to Angular 22, Express 5 and TypeScript, with tests and CI.</p>
+              <div class="classic-foot">
+                <div class="activity activity--coral" data-repo="roshan-raj/Alumni-Connect" hidden></div>
+                <span class="dest">Source →</span>
+              </div>
+            </li>
+            <li class="classic card-link">
+              <div class="classic-top">
+                <p class="card-meta coral">by Roshan · TypeScript</p>
+                <span class="tag tag-stone">2018 → 2026</span>
+              </div>
+              <h4 class="card-title"><a href="https://github.com/roshan-raj/NodeJS-BlockChain" target="_blank" rel="noopener">NodeJS-BlockChain</a></h4>
+              <p class="card-text">Rewritten in TypeScript, and proof of work is now actually checked on every block.</p>
+              <div class="classic-foot">
+                <div class="activity activity--coral" data-repo="roshan-raj/NodeJS-BlockChain" hidden></div>
+                <span class="dest">Source →</span>
+              </div>
+            </li>
+            <li class="classic card-link">
+              <div class="classic-top">
+                <p class="card-meta mint">by Nikhil · MEAN</p>
+                <span class="tag tag-stone">2018 → 2026</span>
+              </div>
+              <h4 class="card-title"><a href="https://github.com/nikhil-amin/Notes-By-Nerds" target="_blank" rel="noopener">Notes-By-Nerds</a></h4>
+              <p class="card-text">Angular 10 to 22, the backend's security holes closed, and a new dark theme.</p>
+              <div class="classic-foot">
+                <div class="activity activity--mint" data-repo="nikhil-amin/Notes-By-Nerds" hidden></div>
+                <span class="dest mint">Source →</span>
+              </div>
+            </li>
+            <li class="classic card-link">
+              <div class="classic-top">
+                <p class="card-meta mint">by Nikhil · Python</p>
+                <span class="tag tag-stone">2019 → 2026</span>
+              </div>
+              <h4 class="card-title"><a href="https://github.com/nikhil-amin/Automated-Traffic-Control" target="_blank" rel="noopener">Automated-Traffic-Control</a></h4>
+              <p class="card-text">Runs again from a fresh clone, reads each lane's own camera, and runs its tests on every push.</p>
+              <div class="classic-foot">
+                <div class="activity activity--mint" data-repo="nikhil-amin/Automated-Traffic-Control" hidden></div>
+                <span class="dest mint">Source →</span>
+              </div>
+            </li>
           </ul>
-        </div>
-
-        <div class="links more-repos">
-          <span>More on GitHub:</span>
-          <a href="https://github.com/roshan-raj?tab=repositories" target="_blank" rel="noopener">Roshan's repos →</a>
-          <a class="mint" href="https://github.com/nikhil-amin?tab=repositories" target="_blank" rel="noopener">Nikhil's repos →</a>
+          <div class="links classics-more">
+            <span>More on GitHub</span>
+            <a href="https://github.com/roshan-raj?tab=repositories" target="_blank" rel="noopener">Roshan's repos →</a>
+            <a class="mint" href="https://github.com/nikhil-amin?tab=repositories" target="_blank" rel="noopener">Nikhil's repos →</a>
+          </div>
         </div>
       </section>
 
@@ -324,6 +371,6 @@
     </footer>
   </div>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>
