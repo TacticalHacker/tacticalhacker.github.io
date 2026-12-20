@@ -38,6 +38,25 @@ The workflow's built-in token reads public repos only. To include a private repo
 
 A fine-grained token still reads every public repo, so the other strips keep working with it. It covers one owner's private repos, so a private repo under a personal account would need its own token. When the token expires, the private rows just lose their strip until it's replaced.
 
+## Last week on GitHub
+
+Under the two person cards, the homepage shows 2 or 3 plain lines on what we shipped the week before, with the dates.
+
+- The page reads `data/weekly.json`. If the file is missing or `lines` is empty, the block stays hidden.
+- A scheduled Claude run writes that file every Monday morning (IST). It reads the past week's merged pull requests and commits to the default branch in the public TacticalHacker repos, writes the lines, and pushes only that file straight to `main`. Private repos stay out.
+- The file looks like this. Only the first 3 lines show.
+
+```json
+{
+  "week_start": "2026-12-13",
+  "week_end": "2026-12-19",
+  "generated_at": "2026-12-20T04:05:00Z",
+  "lines": ["One line per repo or theme, naming the repo."]
+}
+```
+
+To skip a week, empty `lines`. To fix a line, edit the file by hand; the next Monday run replaces it.
+
 ## Notes
 
 - Photos come from each GitHub profile picture. To use other photos, change the two `person-photo` image paths in `index.html`.
