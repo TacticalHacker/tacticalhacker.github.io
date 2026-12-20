@@ -108,6 +108,17 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 .person--coral .chips li { background: var(--coral-soft); color: var(--coral-deep); }
 .person--mint .chips li { background: var(--mint-soft); color: var(--mint-deep); }
 
+/* Last week on GitHub (data/weekly.json) */
+.weekly { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px 40px; margin-top: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px; }
+.weekly[hidden] { display: none; }
+.weekly .eyebrow { font-size: 13px; margin-bottom: 8px; }
+.weekly h2 { font-size: 22px; }
+.weekly-dates { margin: 6px 0 0; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.weekly-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.weekly-lines li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.55; max-width: 72ch; }
+.weekly-lines li::before { content: "*"; position: absolute; left: 0; font-family: var(--font-mono); font-weight: 600; color: var(--coral-text); }
+.weekly-note { margin: 14px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
 /* Tags */
 .tag { display: inline-block; font-family: var(--font-mono); font-size: 12px; padding: 5px 9px; border-radius: 8px; white-space: nowrap; }
 .tag-dark { background: var(--ink); color: var(--bg); font-size: 13px; padding: 6px 10px; }
@@ -290,6 +301,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .hero { padding: 32px 0 64px; }
   .person { padding: 24px; }
   .person-photo { width: 96px; height: 96px; }
+  .weekly { grid-template-columns: minmax(0, 1fr); padding: 24px; }
   .feature { padding: 24px; }
   .band { padding: 32px 22px; border-radius: 18px; }
   .copy { position: static; margin-top: 16px; }

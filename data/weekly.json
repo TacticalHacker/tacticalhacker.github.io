@@ -1,0 +1,10 @@
+{
+  "week_start": "2026-12-13",
+  "week_end": "2026-12-19",
+  "generated_at": "2026-12-20T04:05:00Z",
+  "lines": [
+    "india-live-data went from a local script to a daily AWS job in Mumbai that saves data.gov.in air-quality readings to S3, plus a first data story, Air quality today.",
+    "SquadFit got a faster one-handed set logger, macro rings on the Food screen and SquadFit Wrapped, and Null Hop went from an empty repo to a signed Android APK with touch controls.",
+    "Scribes became a library for manga, stories and posts with its first manga, A Little Closer, and this site added monthly activity strips and a trimmed Apps list."
+  ]
+}

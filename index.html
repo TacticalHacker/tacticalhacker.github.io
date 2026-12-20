@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body id="top">
   <a class="skip" href="#about">Skip to content</a>
@@ -93,6 +93,20 @@
             </div>
           </article>
         </div>
+
+        <!-- Last week: 2 or 3 lines from data/weekly.json, written every Monday by a scheduled Claude run.
+             Stays hidden if the file is missing or has no lines. -->
+        <aside class="weekly" aria-labelledby="weekly-title" hidden>
+          <div class="weekly-head">
+            <p class="eyebrow">&gt;_ git log --since=1.week</p>
+            <h2 id="weekly-title">Last week on GitHub</h2>
+            <p class="weekly-dates" data-weekly-dates></p>
+          </div>
+          <div class="weekly-body">
+            <ul class="weekly-lines" data-weekly-lines></ul>
+            <p class="weekly-note">Summed up by Claude from our merged pull requests and commits.</p>
+          </div>
+        </aside>
       </section>
 
       <!-- Apps -->
@@ -374,6 +388,6 @@
     </footer>
   </div>
 
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>

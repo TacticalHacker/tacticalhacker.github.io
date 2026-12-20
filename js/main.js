@@ -158,6 +158,45 @@
       .catch(function () {});
   }
 
+  // Last week on GitHub: 2 or 3 lines from data/weekly.json.
+  // A scheduled Claude run rewrites that file every Monday. Missing file or no lines: block stays hidden.
+  var weekly = document.querySelector('.weekly');
+  if (weekly && window.fetch) {
+    fetch('data/weekly.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.lines)) return;
+        var lines = data.lines.filter(function (l) { return typeof l === 'string' && l.trim(); }).slice(0, 3);
+        if (!lines.length) return;
+        var list = weekly.querySelector('[data-weekly-lines]');
+        list.replaceChildren.apply(list, lines.map(function (l) {
+          var li = document.createElement('li');
+          li.textContent = l.trim();
+          return li;
+        }));
+        var dates = weekly.querySelector('[data-weekly-dates]');
+        var range = dateRange(data.week_start, data.week_end);
+        if (dates && range) dates.textContent = range;
+        weekly.hidden = false;
+      })
+      .catch(function () {});
+  }
+
+  // "13–19 Dec 2026" from two YYYY-MM-DD strings, or '' if either is not a date.
+  function dateRange(start, end) {
+    function parse(s) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+      return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
+    }
+    var a = parse(start), b = parse(end);
+    if (!a || !b) return '';
+    function fmt(d, opts) { opts.timeZone = 'UTC'; return d.toLocaleDateString('en-GB', opts); }
+    var full = { day: 'numeric', month: 'short', year: 'numeric' };
+    if (a.getUTCFullYear() !== b.getUTCFullYear()) return fmt(a, full) + ' – ' + fmt(b, full);
+    if (a.getUTCMonth() !== b.getUTCMonth()) return fmt(a, { day: 'numeric', month: 'short' }) + ' – ' + fmt(b, full);
+    return a.getUTCDate() + '–' + fmt(b, full);
+  }
+
   // Footer year
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
