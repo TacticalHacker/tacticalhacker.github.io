@@ -1,82 +1,82 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "months": [
-    "2026-08",
     "2026-09",
     "2026-10",
     "2026-11",
-    "2026-12"
+    "2026-12",
+    "2027-01"
   ],
   "repos": {
     "TacticalHacker/SquadFit": [
       0,
       0,
-      0,
       120,
-      117
+      117,
+      0
     ],
     "TacticalHacker/Naka": [
       0,
       0,
       0,
-      0,
-      101
+      101,
+      0
     ],
     "roshan-raj/LatentFader": [
       0,
       0,
       0,
-      0,
-      18
+      18,
+      0
     ],
     "nikhil-amin/FoodExploria": [
       0,
       0,
       0,
-      0,
-      29
+      29,
+      0
     ],
     "TacticalHacker/NullHop": [
       0,
       0,
       0,
-      0,
-      19
+      19,
+      0
     ],
     "roshan-raj/Image-Reconstruction-DCGAN": [
       0,
       0,
       0,
-      0,
-      10
+      10,
+      0
     ],
     "roshan-raj/Alumni-Connect": [
       0,
       0,
       0,
-      0,
-      3
+      3,
+      0
     ],
     "roshan-raj/NodeJS-BlockChain": [
       0,
       0,
       0,
-      0,
-      3
+      3,
+      0
     ],
     "nikhil-amin/Notes-By-Nerds": [
       0,
       0,
       0,
-      0,
-      23
+      23,
+      0
     ],
     "nikhil-amin/Automated-Traffic-Control": [
       0,
       0,
       0,
-      0,
-      11
+      11,
+      0
     ]
   }
 }
